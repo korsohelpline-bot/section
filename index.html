@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Golden Tooth — Multispecialty Dental Clinic offering premium dental care with a gentle touch. Book your appointment today." />
+  <title>The Golden Tooth — Multispecialty Dental Clinic</title>
+  <style>
+/* ===== IMPORTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
+
+/* ===== CUSTOM PROPERTIES ===== */
+:root {
+  --gold-50: #FFF9E6;
+  --gold-100: #FFF0BF;
+  --gold-200: #FFE699;
+  --gold-300: #FFD966;
+  --gold-400: #FFCC33;
+  --gold-500: #C8A84E;
+  --gold-600: #B8942A;
+  --gold-700: #9A7B1F;
+  --gold-800: #7A6118;
+  --gold-900: #5C4912;
+
+  --beige-50: #FDFBF7;
+  --beige-100: #FAF6EE;
+  --beige-200: #F5EEE0;
+  --beige-300: #EDE3CE;
+  --beige-400: #DFD2B5;
+  --beige-500: #C9B896;
+  --beige-600: #B3A07A;
+
+  --white: #FFFFFF;
+  --off-white: #FEFCF9;
+  --cream: #FBF8F2;
+
+  --text-dark: #2C2416;
+  --text-medium: #5C4D38;
+  --text-light: #8A7A62;
+  --text-gold: #C8A84E;
+
+  --shadow-sm: 0 2px 8px rgba(200, 168, 78, 0.08);
+  --shadow-md: 0 4px 20px rgba(200, 168, 78, 0.12);
+  --shadow-lg: 0 8px 40px rgba(200, 168, 78, 0.18);
+  --shadow-glow: 0 0 30px rgba(200, 168, 78, 0.25);
+
+  --nav-height: 80px;
+  --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-500) var(--beige-100);
+}
+
+html::-webkit-scrollbar { width: 6px; }
+html::-webkit-scrollbar-track { background: var(--beige-100); }
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-400), var(--gold-600));
+  border-radius: 3px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--off-white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.loader-screen { position: fixed; inset: 0; z-index: 10000; background: var(--off-white); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
+.loader-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-logo { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 600; color: var(--text-dark); letter-spacing: 0.08em; margin-bottom: 2rem; }
+.loader-logo span { color: var(--gold-500); }
+.loader-bar-track { width: 220px; height: 3px; background: var(--beige-200); border-radius: 3px; overflow: hidden; position: relative; }
+.loader-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold-400), var(--gold-600)); border-radius: 3px; width: 0%; transition: width 0.15s ease; }
+.loader-percentage { font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 400; color: var(--text-light); margin-top: 1rem; letter-spacing: 0.15em; }
+
+.nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1.5rem, 4vw, 4rem); transition: all 0.5s var(--transition-smooth); }
+.nav::before { content: ''; position: absolute; inset: 0; background: rgba(254, 252, 249, 0.75); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); border-bottom: 1px solid rgba(200, 168, 78, 0.1); opacity: 0; transition: opacity 0.5s var(--transition-smooth); }
+.nav.scrolled::before { opacity: 1; }
+.nav-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; position: relative; z-index: 2; }
+.nav-brand-icon { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-400), var(--gold-600)); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); transition: transform 0.4s var(--transition-spring), box-shadow 0.4s ease; }
+.nav-brand:hover .nav-brand-icon { transform: scale(1.08) rotate(5deg); box-shadow: var(--shadow-glow); }
+.nav-brand-icon svg { width: 22px; height: 22px; fill: var(--white); }
+.nav-brand-text { display: flex; flex-direction: column; }
+.nav-brand-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: var(--text-dark); letter-spacing: 0.05em; line-height: 1.2; }
+.nav-brand-sub { font-family: 'Cormorant Garamond', serif; font-size: 0.7rem; color: var(--gold-500); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; position: relative; z-index: 2; }
+.nav-links a { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500; color: var(--text-medium); text-decoration: none; padding: 0.55rem 1.1rem; border-radius: 100px; letter-spacing: 0.03em; transition: all 0.35s var(--transition-smooth); position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%) scaleX(0); width: 16px; height: 2px; background: var(--gold-500); border-radius: 2px; transition: transform 0.35s var(--transition-spring); }
+.nav-links a:hover { color: var(--gold-600); background: rgba(200, 168, 78, 0.06); }
+.nav-links a:hover::after { transform: translateX(-50%) scaleX(1); }
+.nav-cta { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--white) !important; background: linear-gradient(135deg, var(--gold-500), var(--gold-600)) !important; padding: 0.6rem 1.5rem !important; border-radius: 100px; letter-spacing: 0.03em; transition: all 0.4s var(--transition-smooth) !important; box-shadow: var(--shadow-sm); position: relative; z-index: 2; text-decoration: none; cursor: pointer; border: none; }
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow) !important; background: linear-gradient(135deg, var(--gold-400), var(--gold-500)) !important; color: var(--white) !important; }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 2; padding: 8px; position: relative; }
+.nav-hamburger span { width: 24px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: all 0.4s var(--transition-smooth); transform-origin: center; }
+.nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.scroll-container { position: relative; width: 100%; }
+.canvas-wrap { position: sticky; top: 0; width: 100%; height: 100vh; overflow: hidden; background: var(--text-dark); background-image: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.35)), url('ezgif-frame-001.jpg'); background-size: cover; background-position: center; }
+.canvas-wrap canvas { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; background: transparent; }
+.canvas-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.canvas-overlay::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(254, 252, 249, 0.15) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 70%, rgba(44, 36, 22, 0.5) 100%); }
+
+.text-overlays { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.text-section { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0 clamp(1.5rem, 5vw, 6rem) clamp(3rem, 8vh, 6rem); opacity: 0; transform: translateY(30px); transition: opacity 0.7s var(--transition-smooth), transform 0.7s var(--transition-smooth); }
+.text-section.align-left { align-items: flex-start; justify-content: flex-end; text-align: left; }
+.text-section.align-right { align-items: flex-end; justify-content: flex-end; text-align: right; }
+.text-section.align-right .hero-divider { background: linear-gradient(90deg, transparent, var(--gold-400)); transform-origin: right; }
+.text-section.active { opacity: 1; transform: translateY(0); }
+.hero-eyebrow { font-family: 'Cormorant Garamond', serif; font-size: clamp(0.75rem, 1.2vw, 1rem); font-weight: 500; color: var(--gold-300); letter-spacing: 0.35em; text-transform: uppercase; margin-bottom: 1rem; opacity: 0; transform: translateY(15px); transition: all 0.6s var(--transition-smooth) 0.15s; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); }
+.text-section.active .hero-eyebrow { opacity: 1; transform: translateY(0); }
+.hero-heading { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5.5vw, 5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; opacity: 0; transform: translateY(25px); transition: all 0.7s var(--transition-smooth) 0.25s; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.65), 0 1px 2px rgba(0, 0, 0, 0.8); -webkit-text-stroke: 0.5px rgba(44, 36, 22, 0.3); }
+.text-section.active .hero-heading { opacity: 1; transform: translateY(0); }
+.hero-heading .line { display: block; overflow: hidden; }
+.hero-heading .line-inner { display: inline-block; transform: translateY(105%); transition: transform 0.8s var(--transition-spring); }
+.text-section.active .hero-heading .line-inner { transform: translateY(0); }
+.hero-heading .line:nth-child(2) .line-inner { transition-delay: 0.15s; }
+.hero-heading .line:nth-child(3) .line-inner { transition-delay: 0.3s; }
+.heading-white { color: var(--white); }
+.heading-gold { color: #d4af37 !important; background: none !important; -webkit-background-clip: initial !important; -webkit-text-fill-color: initial !important; background-clip: initial !important; text-shadow: 0 4px 8px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.95) !important; }
+.heading-dark { color: var(--text-dark); }
+.hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 1.8vw, 1.45rem); font-weight: 400; font-style: italic; color: rgba(255, 255, 255, 0.95); max-width: 550px; line-height: 1.6; margin-bottom: 2rem; opacity: 0; transform: translateY(20px); transition: all 0.7s var(--transition-smooth) 0.4s; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9); }
+.text-section.active .hero-subtitle { opacity: 1; transform: translateY(0); }
+.hero-divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--gold-400), transparent); margin-bottom: 1.5rem; opacity: 0; transform: scaleX(0); transform-origin: left; transition: all 0.8s var(--transition-smooth) 0.35s; }
+.text-section.active .hero-divider { opacity: 1; transform: scaleX(1); }
+.hero-cta-group { display: flex; gap: 1rem; align-items: center; opacity: 0; transform: translateY(20px); transition: all 0.7s var(--transition-smooth) 0.55s; pointer-events: auto; }
+.text-section.active .hero-cta-group { opacity: 1; transform: translateY(0); }
+.hero-btn { font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; padding: 0.85rem 2.2rem; border-radius: 100px; border: none; cursor: pointer; letter-spacing: 0.04em; transition: all 0.4s var(--transition-smooth); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+.hero-btn-primary { background: linear-gradient(135deg, var(--gold-400), var(--gold-600)); color: var(--white); box-shadow: 0 4px 20px rgba(200, 168, 78, 0.35); }
+.hero-btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(200, 168, 78, 0.5); }
+.hero-btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(6px); }
+.hero-btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--gold-400); color: var(--gold-300); transform: translateY(-3px); }
+
+.scroll-progress { position: fixed; right: 2rem; top: 50%; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.scroll-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); border: 1.5px solid rgba(200, 168, 78, 0.4); transition: all 0.4s var(--transition-spring); cursor: pointer; position: relative; }
+.scroll-dot.active { background: var(--gold-500); border-color: var(--gold-400); box-shadow: 0 0 12px rgba(200, 168, 78, 0.5); transform: scale(1.3); }
+.scroll-dot-label { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 500; color: var(--white); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; background: rgba(44, 36, 22, 0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 4px; }
+.scroll-dot:hover .scroll-dot-label { opacity: 1; }
+
+.scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; animation: scrollHintFade 2.5s ease-in-out infinite; }
+.scroll-hint-text { font-family: 'Cormorant Garamond', serif; font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); letter-spacing: 0.25em; text-transform: uppercase; }
+.scroll-hint-mouse { width: 22px; height: 34px; border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 12px; position: relative; }
+.scroll-hint-mouse::after { content: ''; position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 3px; height: 7px; background: var(--gold-400); border-radius: 3px; animation: scrollWheel 2s ease-in-out infinite; }
+@keyframes scrollWheel { 0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; } 50% { transform: translateX(-50%) translateY(8px); opacity: 0.3; } }
+@keyframes scrollHintFade { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.gold-particles { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.gold-particle { position: absolute; width: 3px; height: 3px; background: var(--gold-400); border-radius: 50%; opacity: 0; animation: particleFloat 6s ease-in-out infinite; }
+@keyframes particleFloat { 0% { opacity: 0; transform: translateY(0) scale(0); } 20% { opacity: 0.7; transform: translateY(-20px) scale(1); } 80% { opacity: 0.3; transform: translateY(-80px) scale(0.5); } 100% { opacity: 0; transform: translateY(-120px) scale(0); } }
+
+.after-hero { position: relative; z-index: 10; background: var(--off-white); }
+.services-teaser { padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5vw, 6rem); text-align: center; background: linear-gradient(180deg, var(--cream), var(--off-white)); }
+.services-teaser-eyebrow { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-weight: 500; color: var(--gold-500); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 1rem; }
+.services-teaser h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 600; color: var(--text-dark); line-height: 1.2; margin-bottom: 1rem; }
+.services-teaser h2 span { color: var(--gold-500); }
+.services-teaser p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-light); max-width: 550px; margin: 0 auto 3rem; line-height: 1.7; font-style: italic; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+.service-card { background: var(--white); border: 1px solid var(--beige-200); border-radius: 16px; padding: 2.5rem 2rem; text-align: center; transition: all 0.5s var(--transition-smooth); position: relative; overflow: hidden; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold-400), var(--gold-600)); transform: scaleX(0); transition: transform 0.5s var(--transition-spring); }
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(200, 168, 78, 0.2); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--gold-50), var(--beige-100)); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-size: 1.6rem; transition: all 0.4s var(--transition-spring); }
+.service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); background: linear-gradient(135deg, var(--gold-100), var(--gold-200)); }
+.service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.6rem; }
+.service-card p { font-family: 'Inter', sans-serif; font-size: 0.82rem; color: var(--text-light); line-height: 1.6; font-style: normal; margin: 0; }
+
+.footer { text-align: center; padding: 2.5rem; background: var(--text-dark); color: rgba(255, 255, 255, 0.5); font-family: 'Inter', sans-serif; font-size: 0.78rem; letter-spacing: 0.05em; }
+.footer span { color: var(--gold-500); font-weight: 600; }
+
+@media (max-width: 768px) { :root { --nav-height: 65px; } .nav-links { display: none; position: fixed; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(254, 252, 249, 0.97); backdrop-filter: blur(20px); } .nav-links.open { display: flex; } .nav-links a { font-size: 1.1rem; padding: 0.8rem 2rem; } .nav-hamburger { display: flex; } .scroll-progress { right: 0.8rem; } .scroll-dot-label { display: none; } .hero-cta-group { flex-direction: column; } .services-grid { grid-template-columns: 1fr; max-width: 400px; } }
+@media (max-width: 480px) { .hero-heading { font-size: clamp(1.8rem, 8vw, 2.5rem); } .hero-subtitle { font-size: 0.95rem; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div class="loader-screen" id="loader">
+    <div class="loader-logo">THE GOLDEN <span>TOOTH</span></div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loaderFill"></div>
+    </div>
+    <div class="loader-percentage" id="loaderPercent">0%</div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="mainNav">
+    <a href="#" class="nav-brand" id="navBrand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C9.5 2 7.5 3.5 7 5.5C6 8 5 10 5 13C5 16 7 19 8.5 20.5C9.5 21.5 10 22 11 22C11.5 22 12 21.5 12 21C12 21.5 12.5 22 13 22C14 22 14.5 21.5 15.5 20.5C17 19 19 16 19 13C19 10 18 8 17 5.5C16.5 3.5 14.5 2 12 2Z"/>
+        </svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">The Golden Tooth</span>
+        <span class="nav-brand-sub">Multispecialty Dental</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" id="navHome">Home</a></li>
+      <li><a href="#about" id="navAbout">About</a></li>
+      <li><a href="#services" id="navServices">Services</a></li>
+      <li><a href="#doctors" id="navDoctors">Doctors</a></li>
+      <li><a href="#contact" id="navContact">Contact</a></li>
+      <li><a href="#book" class="nav-cta" id="navBook">Book Visit</a></li>
+    </ul>
+
+    <div class="nav-hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- ===== SCROLL-TRIGGERED HERO ===== -->
+  <div class="scroll-container" id="scrollContainer">
+
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="heroCanvas"></canvas>
+
+      <!-- Overlay gradient -->
+      <div class="canvas-overlay"></div>
+
+      <!-- Gold particles -->
+      <div class="gold-particles" id="goldParticles"></div>
+
+      <!-- Text overlay sections -->
+      <div class="text-overlays" id="textOverlays">
+
+        <!-- Section 1: Welcome / Entrance (Left) -->
+        <div class="text-section align-left active" id="textSection1" data-start="0" data-end="0.2">
+          <span class="hero-eyebrow">Welcome to</span>
+          <h1 class="hero-heading heading-white">
+            <span class="line"><span class="line-inner">The Golden</span></span>
+            <span class="line"><span class="line-inner heading-gold">Tooth</span></span>
+          </h1>
+          <div class="hero-divider"></div>
+          <p class="hero-subtitle">Multispecialty Dental Clinic — Where every smile is crafted with precision and care.</p>
+          <div class="hero-cta-group">
+            <a href="#book" class="hero-btn hero-btn-primary" id="heroCta1">
+              Book Appointment
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#services" class="hero-btn hero-btn-outline" id="heroCta2">Our Services</a>
+          </div>
+        </div>
+
+        <!-- Section 2: Reception / Clinic (Right) -->
+        <div class="text-section align-right" id="textSection2" data-start="0.2" data-end="0.42">
+          <span class="hero-eyebrow">Step Inside</span>
+          <h1 class="hero-heading heading-white">
+            <span class="line"><span class="line-inner">A Space Designed</span></span>
+            <span class="line"><span class="line-inner heading-gold">For Comfort</span></span>
+          </h1>
+          <div class="hero-divider"></div>
+          <p class="hero-subtitle">Experience our warm, modern reception — designed to put you at ease from the moment you arrive.</p>
+        </div>
+
+        <!-- Section 3: Inside the clinic (Left) -->
+        <div class="text-section align-left" id="textSection3" data-start="0.42" data-end="0.65">
+          <span class="hero-eyebrow">Our Promise</span>
+          <h1 class="hero-heading heading-white">
+            <span class="line"><span class="line-inner">Where Every</span></span>
+            <span class="line"><span class="line-inner heading-gold">Smile Matters</span></span>
+          </h1>
+          <div class="hero-divider"></div>
+          <p class="hero-subtitle">Advanced technology meets compassionate care — delivering treatments that transform lives, one smile at a time.</p>
+        </div>
+
+        <!-- Section 4: Doctor / Treatment Room (Right) -->
+        <div class="text-section align-right" id="textSection4" data-start="0.65" data-end="0.85">
+          <span class="hero-eyebrow">Expert Care</span>
+          <h1 class="hero-heading heading-white">
+            <span class="line"><span class="line-inner">Meet Our</span></span>
+            <span class="line"><span class="line-inner heading-gold">Specialists</span></span>
+          </h1>
+          <div class="hero-divider"></div>
+          <p class="hero-subtitle">Our experienced team of dental specialists is dedicated to providing personalized, world-class treatment.</p>
+        </div>
+
+        <!-- Section 5: Final CTA (Left) -->
+        <div class="text-section align-left" id="textSection5" data-start="0.85" data-end="1.0">
+          <span class="hero-eyebrow">Your Journey Begins</span>
+          <h1 class="hero-heading heading-white">
+            <span class="line"><span class="line-inner">Ready for a</span></span>
+            <span class="line"><span class="line-inner heading-gold">Brighter Smile?</span></span>
+          </h1>
+          <div class="hero-divider"></div>
+          <p class="hero-subtitle">Book your consultation today and discover the Golden Tooth difference.</p>
+          <div class="hero-cta-group">
+            <a href="#book" class="hero-btn hero-btn-primary" id="heroCta3">
+              Schedule Now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="tel:+919876543210" class="hero-btn hero-btn-outline" id="heroCta4">📞 Call Now</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="scroll-hint" id="scrollHint">
+        <span class="scroll-hint-text">Scroll to Explore</span>
+        <div class="scroll-hint-mouse"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== SCROLL PROGRESS DOTS ===== -->
+  <div class="scroll-progress" id="scrollProgress">
+    <div class="scroll-dot active" data-section="1" id="dot1">
+      <span class="scroll-dot-label">Welcome</span>
+    </div>
+    <div class="scroll-dot" data-section="2" id="dot2">
+      <span class="scroll-dot-label">Reception</span>
+    </div>
+    <div class="scroll-dot" data-section="3" id="dot3">
+      <span class="scroll-dot-label">Our Promise</span>
+    </div>
+    <div class="scroll-dot" data-section="4" id="dot4">
+      <span class="scroll-dot-label">Specialists</span>
+    </div>
+    <div class="scroll-dot" data-section="5" id="dot5">
+      <span class="scroll-dot-label">Book Visit</span>
+    </div>
+  </div>
+
+  <!-- ===== AFTER-HERO CONTENT ===== -->
+  <section class="after-hero" id="services">
+    <div class="services-teaser">
+      <p class="services-teaser-eyebrow">What We Offer</p>
+      <h2>Comprehensive <span>Dental Care</span></h2>
+      <p>From routine check-ups to advanced cosmetic transformations, our multispecialty approach ensures every aspect of your oral health is in expert hands.</p>
+      <div class="services-grid">
+        <div class="service-card" id="serviceCosmetic">
+          <div class="service-icon">✨</div>
+          <h3>Cosmetic Dentistry</h3>
+          <p>Veneers, whitening & smile makeovers tailored to enhance your natural beauty.</p>
+        </div>
+        <div class="service-card" id="serviceImplant">
+          <div class="service-icon">🦷</div>
+          <h3>Dental Implants</h3>
+          <p>Permanent, natural-looking tooth replacements using cutting-edge implant technology.</p>
+        </div>
+        <div class="service-card" id="serviceOrtho">
+          <div class="service-icon">😁</div>
+          <h3>Orthodontics</h3>
+          <p>Invisible aligners & modern braces to straighten your smile with comfort.</p>
+        </div>
+        <div class="service-card" id="serviceGeneral">
+          <div class="service-icon">🩺</div>
+          <h3>General Dentistry</h3>
+          <p>Preventive care, cleanings & fillings for the whole family's dental health.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 <span>The Golden Tooth</span> — Multispecialty Dental Clinic. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+(function () {
+  'use strict';
+  const TOTAL_FRAMES = 307;
+  const FRAME_PATH = (i) => new URL(`./ezgif-frame-${String(i).padStart(3, '0')}.jpg`, window.location.href).href;
+  const SCROLL_HEIGHT_MULTIPLIER = 6;
+
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  const scrollContainer = document.getElementById('scrollContainer');
+  const canvasWrap = document.getElementById('canvasWrap');
+  const loader = document.getElementById('loader');
+  const loaderFill = document.getElementById('loaderFill');
+  const loaderPercent = document.getElementById('loaderPercent');
+  const mainNav = document.getElementById('mainNav');
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  const scrollHint = document.getElementById('scrollHint');
+  const textSections = document.querySelectorAll('.text-section');
+  const scrollDots = document.querySelectorAll('.scroll-dot');
+  const scrollProgress = document.getElementById('scrollProgress');
+  const goldParticles = document.getElementById('goldParticles');
+
+  let images = [];
+  let loadedCount = 0;
+  let currentFrame = 0;
+  let animFrame = null;
+  let resizeTimeout = null;
+
+  scrollContainer.style.height = `${SCROLL_HEIGHT_MULTIPLIER * 100}vh`;
+
+  function preloadImages() {
+    return new Promise((resolve) => {
+      let resolved = false;
+      const finish = () => {
+        if (!resolved) {
+          resolved = true;
+          resolve();
+        }
+      };
+
+      for (let i = 1; i <= TOTAL_FRAMES; i++) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.crossOrigin = 'anonymous';
+        img.src = FRAME_PATH(i);
+
+        img.onload = () => {
+          loadedCount++;
+          const pct = Math.min(100, Math.round((loadedCount / TOTAL_FRAMES) * 100));
+          loaderFill.style.width = pct + '%';
+          loaderPercent.textContent = pct + '%';
+          drawFrame(i - 1);
+          if (loadedCount >= 1) finish();
+        };
+
+        img.onerror = () => {
+          loadedCount++;
+          const pct = Math.min(100, Math.round((loadedCount / TOTAL_FRAMES) * 100));
+          loaderFill.style.width = pct + '%';
+          loaderPercent.textContent = pct + '%';
+          drawFrame(i - 1);
+          if (loadedCount >= 1) finish();
+        };
+
+        images[i - 1] = img;
+      }
+
+      setTimeout(finish, 4000);
+    });
+  }
+
+  function sizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2) * 1.5;
+    const w = canvasWrap.clientWidth;
+    const h = canvasWrap.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    canvas.style.backgroundImage = `url("${new URL('./ezgif-frame-001.jpg', window.location.href).href}")`;
+    canvas.style.backgroundSize = 'cover';
+    canvas.style.backgroundPosition = 'center';
+    drawFrame(currentFrame);
+  }
+
+  function drawFrame(index) {
+    const img = images[index];
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+
+    const cw = canvasWrap.clientWidth;
+    const ch = canvasWrap.clientHeight;
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+    const scale = Math.max(cw / iw, ch / ih);
+    const sw = iw * scale;
+    const sh = ih * scale;
+    const sx = (cw - sw) / 2;
+    const sy = (ch - sh) / 2;
+
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, sx, sy, sw, sh);
+  }
+
+  function onScroll() {
+    if (animFrame) return;
+    animFrame = requestAnimationFrame(() => {
+      animFrame = null;
+      update();
+    });
+  }
+
+  function update() {
+    const rect = scrollContainer.getBoundingClientRect();
+    const scrollTop = -rect.top;
+    const scrollMax = scrollContainer.scrollHeight - window.innerHeight;
+    const progress = Math.max(0, Math.min(1, scrollTop / scrollMax));
+
+    const frameIndex = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.floor(progress * (TOTAL_FRAMES - 1))));
+
+    if (frameIndex !== currentFrame) {
+      currentFrame = frameIndex;
+      drawFrame(currentFrame);
+    }
+
+    mainNav.classList.toggle('scrolled', progress > 0.02);
+
+    if (scrollHint) {
+      scrollHint.style.opacity = Math.max(0, 1 - progress * 8);
+      scrollHint.style.visibility = progress > 0.12 ? 'hidden' : 'visible';
+    }
+
+    updateTextSections(progress);
+    updateScrollDots(progress);
+
+    if (progress > 0.01 && progress < 0.98) {
+      scrollProgress.style.opacity = '1';
+      scrollProgress.style.visibility = 'visible';
+    } else {
+      scrollProgress.style.opacity = '0';
+      scrollProgress.style.visibility = 'hidden';
+    }
+  }
+
+  function updateTextSections(progress) {
+    textSections.forEach((section) => {
+      const start = parseFloat(section.dataset.start);
+      const end = parseFloat(section.dataset.end);
+      const fadeIn = 0.04;
+      const fadeOut = 0.04;
+
+      if (progress >= start && progress <= end) {
+        const inProgress = Math.min(1, (progress - start) / fadeIn);
+        const outProgress = Math.max(0, 1 - (end - progress) / fadeOut);
+        let opacity, ty;
+
+        if (progress < start + fadeIn) {
+          opacity = inProgress;
+          ty = 30 * (1 - inProgress);
+        } else if (progress > end - fadeOut) {
+          opacity = 1 - outProgress;
+          ty = -30 * outProgress;
+        } else {
+          opacity = 1;
+          ty = 0;
+        }
+
+        section.style.opacity = opacity;
+        section.style.transform = `translateY(${ty}px)`;
+        section.classList.add('active');
+      } else {
+        section.classList.remove('active');
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(30px)';
+      }
+    });
+  }
+
+  function updateScrollDots(progress) {
+    const sectionBreaks = [0, 0.2, 0.42, 0.65, 0.85];
+    let activeIndex = 0;
+    for (let i = sectionBreaks.length - 1; i >= 0; i--) {
+      if (progress >= sectionBreaks[i]) {
+        activeIndex = i;
+        break;
+      }
+    }
+
+    scrollDots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === activeIndex);
+    });
+  }
+
+  scrollDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const sectionIndex = parseInt(dot.dataset.section) - 1;
+      const targets = [0, 0.22, 0.48, 0.7, 0.88];
+      const targetProgress = targets[sectionIndex] || 0;
+      const scrollMax = scrollContainer.scrollHeight - window.innerHeight;
+      const targetScroll = targetProgress * scrollMax + scrollContainer.offsetTop;
+
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    });
+  });
+
+  function createParticles() {
+    for (let i = 0; i < 20; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'gold-particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 6 + 's';
+      particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+      particle.style.width = (2 + Math.random() * 3) + 'px';
+      particle.style.height = particle.style.width;
+      goldParticles.appendChild(particle);
+    }
+  }
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => sizeCanvas(), 100);
+  });
+
+  async function init() {
+    sizeCanvas();
+    createParticles();
+    await preloadImages();
+    loader.classList.add('hidden');
+    drawFrame(0);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+  </script>
+</body>
+</html>
